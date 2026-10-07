@@ -15,7 +15,6 @@
       "Bash(ls:*)",
       "Bash(rspec:*)",
       "Bash(tail:*)",
-      "Bash(xargs:*)",
       "Bash(npm:*)",
       "Bash(pnpm:*)",
       "Bash(yarn:*)",

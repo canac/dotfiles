@@ -9,7 +9,7 @@ if gpg --list-secret-keys "$SIGNING_KEY_ID" >/dev/null 2>&1; then
 fi
 
 # Install bootstrap dependencies
-brew install doppler gnupg
+brew install age doppler gnupg
 
 # Authenticate with Doppler so chezmoi and the steps below can read secrets
 doppler me >/dev/null 2>&1 || doppler login

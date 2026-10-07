@@ -22,7 +22,8 @@
       "WebSearch"
     ],
     "deny": [
-      "Read(~/.config/env/**)"
+      "Read(~/.config/env/**)",
+      "Read(~/.config/fnox/**)"
     ],
     "ask": [],
     "defaultMode": "auto",

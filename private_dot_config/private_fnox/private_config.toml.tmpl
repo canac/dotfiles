@@ -1,0 +1,4 @@
+[providers.sync-age]
+type = "age"
+recipients = [{{ output (joinPath .brew_bin "age-keygen") "-y" (joinPath .chezmoi.homeDir ".config/fnox/age") | trim | quote }}]
+key_file = "~/.config/fnox/age"

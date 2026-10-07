@@ -33,6 +33,9 @@
       "~/.local/share/mise"
     ]
   },
+  "env": {
+    "CLAUDE_CODE_SHELL": "/bin/zsh"
+  },
   "model": "opus[1m]",
   "statusLine": {
     "type": "command",

@@ -1,0 +1,6 @@
+cpu: 2
+disk: 100
+memory: 2
+runtime: docker
+vmType: vz
+mounts: []

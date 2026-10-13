@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 
-set tag v$(dasel --file Cargo.toml package.version --write plain) || return 1
+set tag v$(dasel --in toml --out yaml package.version <Cargo.toml) || return 1
 git add .
 git commit --message $tag
 git tag $tag --annotate --sign --message $tag

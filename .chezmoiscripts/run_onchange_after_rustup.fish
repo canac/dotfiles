@@ -2,7 +2,7 @@
 
 # Run rustup-init if it hasn't been run before
 if not test -e ~/.rustup
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+    curl --proto '=https' --tlsv1.2 --silent --show-error --fail https://sh.rustup.rs | sh -s -- -y --no-modify-path
 end
 
 # Install clippy if it isn't installed

@@ -13,5 +13,5 @@
 # @raycast.author Caleb Cox
 # @raycast.authorURL https://github.com/canac
 
-pbpaste | string replace -ra '[“”„‟]' '"' | string replace -ra "[‘’‚‛]" "'" | pbcopy
+pbpaste | string replace --regex --all '[“”„‟]' '"' | string replace --regex --all "[‘’‚‛]" "'" | pbcopy
 echo "Stripped smart quotes"

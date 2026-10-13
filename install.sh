@@ -5,7 +5,7 @@ if [[ $(uname -s) != "Darwin" ]]; then
 fi
 
 # Install Homebrew and extract the Homebrew binary location
-homebrew_bin=$(/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" | tee /dev/tty | grep '^.\+/bin/brew$')
+homebrew_bin=$(/bin/bash -c "$(curl --fail --silent --show-error --location https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" | tee /dev/tty | grep '^.\+/bin/brew$')
 eval "$("$homebrew_bin" shellenv)"
 
 # Install and run chezmoi

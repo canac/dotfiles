@@ -7,7 +7,7 @@ function local-env --description "Run a command with a project's deployment env 
         return 1
     end
 
-    if test "$env" = prod; and set -q CLAUDECODE
+    if test "$env" = prod; and set --query CLAUDECODE
         echo "local-env: refusing to run prod env inside Claude Code" >&2
         return 1
     end

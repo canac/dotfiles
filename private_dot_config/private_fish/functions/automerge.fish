@@ -2,7 +2,7 @@ function automerge --description "Merge a PR once its CI passes"
     set pr_fields (gh pr view $argv[1] --json url,id --jq '.url, .id') || return 1
     set pr $pr_fields[1]
 
-    set base (gh api graphql -F id=$pr_fields[2] --jq '.data.node.baseRepository | .nameWithOwner, .mergeCommitAllowed' -f query='
+    set base (gh api graphql --field id=$pr_fields[2] --jq '.data.node.baseRepository | .nameWithOwner, .mergeCommitAllowed' --raw-field query='
         query($id: ID!) {
             node(id: $id) {
                 ... on PullRequest {

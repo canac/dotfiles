@@ -16,7 +16,7 @@ function copy-ots --description "Create a One Time Secret URL from stdin or clip
         return 1
     end
 
-    set key (echo $response | jq -r '.record.secret.key')
+    set key (echo $response | jq --raw-output '.record.secret.key')
     set url "https://$domain.onetimesecret.com/secret/$key"
     echo $url | pbcopy
     echo "Copied: $url"

@@ -4,7 +4,7 @@ fish_add_path --global ~/dev/bin
 fish_add_path --global ~/.deno/bin
 fish_add_path --global ~/.local/bin
 {{- if .cru }}
-set -gx PATH ./bin $PATH
+set --global --export PATH ./bin $PATH
 fish_add_path --global $JAVA_HOME/bin
 {{- end }}
 {{- if .rust}}
@@ -48,5 +48,5 @@ abbr --add mx mailbox
 abbr --add w 'watchexec --'
 abbr --add y yarn
 {{- if .cru }}
-abbr --add rf 'rubocop -A'
+abbr --add rf 'rubocop --autocorrect-all'
 {{- end }}

@@ -204,7 +204,7 @@ async function main() {
 
   Deno.chdir(destination);
   await installDependencies();
-  await $`setup-env --new`.noThrow();
+  await $`git-prep --new`.noThrow();
   await $`portman create`;
 
   // Write the new directory so a shell wrapper can cd into it, inspired by lazygit

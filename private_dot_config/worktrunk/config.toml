@@ -15,7 +15,7 @@ worktree-path = '''
 json-schema = 2
 
 [[pre-start]]
-setup-env = "setup-env --new || true"
+git-prep = "git-prep --new || true"
 portman = "portman create"
 dependencies = """
 if [ -f yarn.lock ]; then

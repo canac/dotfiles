@@ -19,7 +19,6 @@ Library/
 .chezmoiscripts/hosts.fish
 .chezmoiscripts/ssm-bastion.fish
 .claude/commands/
-.config/env/CruGlobal/
 dev/bin/cru
 dev/share/man/man1/cru.1
 dev/bin/gh-repo

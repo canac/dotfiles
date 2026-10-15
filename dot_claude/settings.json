@@ -22,7 +22,7 @@
       "WebSearch"
     ],
     "deny": [
-      "Read(~/.config/env/**)",
+      "Read(~/.config/git-prep/**)",
       "Read(~/.config/fnox/**)"
     ],
     "ask": [],

@@ -174,7 +174,7 @@ const parser = object({
 
 async function main() {
   const config = run(parser, {
-    programName: "setup-env",
+    programName: "git-prep",
     description: message`Set up worktrees with personalized customizations`,
     help: "both",
     completion: "command",
@@ -185,12 +185,12 @@ async function main() {
   const envConfigDir = join(
     home(),
     ".config",
-    "env",
+    "git-prep",
     repo,
   );
   assert(
     await exists(envConfigDir),
-    `No env files found for ${repo}`,
+    `No git-prep files found for ${repo}`,
   );
 
   const secretsFiles: File[] = [];

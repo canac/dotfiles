@@ -1,9 +1,9 @@
 #!/usr/bin/env fish
 
-# Install setup-env
+# Install git-prep
 deno install --global --force \
     --allow-read \
     --allow-write \
     --allow-env \
     --allow-run=fish,ensure-lines,git,mise \
-    ~/dev/scripts/setup-env.ts
+    ~/dev/scripts/git-prep.ts

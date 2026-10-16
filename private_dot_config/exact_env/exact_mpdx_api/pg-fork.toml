@@ -1,0 +1,2 @@
+template = "mpdx"
+envVar = "DB_ENV_POSTGRESQL_DB"

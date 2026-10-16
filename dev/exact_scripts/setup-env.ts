@@ -4,7 +4,7 @@ import { run } from "jsr:@optique/run@1.3";
 import { exists } from "jsr:@std/fs@1.0.19";
 import { basename, join } from "jsr:@std/path@1.0.4";
 import { assert, home } from "./lib/cli.ts";
-import { currentGitHubRepo } from "./lib/git.ts";
+import { currentGitHubRepo, worktreeDir } from "./lib/git.ts";
 import { chain, takeWhile } from "./lib/iterators.ts";
 import { safeLinesFromFile } from "./lib/readables.ts";
 import { stripPrefix } from "./lib/strings.ts";
@@ -235,8 +235,12 @@ async function main() {
       await setupRepo(worktree, secretsFiles, copiedFiles, config.new);
     }
   } else {
-    const repo = await $`git rev-parse --show-toplevel`.text();
-    await setupRepo(repo, secretsFiles, copiedFiles, config.new);
+    await setupRepo(
+      await worktreeDir(),
+      secretsFiles,
+      copiedFiles,
+      config.new,
+    );
   }
 }
 

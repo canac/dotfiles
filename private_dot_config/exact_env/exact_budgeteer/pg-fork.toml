@@ -1,0 +1,3 @@
+template = "budgeteer"
+envVar = "DATABASE_NAME"
+migrate = "pnpm db:deploy"

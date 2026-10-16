@@ -1,0 +1,2 @@
+template = "staff_accounting_app"
+envVar = "DB_ENV_POSTGRESQL_DB"

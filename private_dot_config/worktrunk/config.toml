@@ -30,5 +30,11 @@ if [ -f Gemfile.lock ]; then
 fi
 """
 
+[[pre-start]]
+db = "pg-fork create --yes || true"
+
 [[post-start]]
 open = 'code --profile {{ "Work" if owner | default("") == "CruGlobal" else "Default" }} {{ worktree_path }}'
+
+[[pre-remove]]
+db = "pg-fork drop --yes"

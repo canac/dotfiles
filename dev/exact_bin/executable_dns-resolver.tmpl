@@ -1,0 +1,20 @@
+#!/usr/bin/env fish
+
+set resolver $argv[1]
+
+{{ if eq .chezmoi.os "darwin" }}
+if test $resolver = default
+    networksetup -setdnsservers Wi-Fi empty
+else
+    networksetup -setdnsservers Wi-Fi 127.0.0.1
+end
+{{ end }}
+
+switch $resolver
+    case default adguard nextdns
+        cp ~/.config/dnsmasq/$resolver.conf $HOMEBREW_PREFIX/etc/dnsmasq.conf
+        brew services restart dnsmasq
+    case '*'
+        echo "Usage: dns-resolver [default|adguard|nextdns]"
+        exit 1
+end

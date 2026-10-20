@@ -1,0 +1,10 @@
+#!/usr/bin/env fish
+
+{{- range (glob (joinPath .chezmoi.sourceDir "dev/share/man/exact_man1/*.1")) }}
+# {{ base . }}: {{ include . | sha256sum }}
+{{- end }}
+{{ if eq .chezmoi.os "darwin" -}}
+/usr/libexec/makewhatis ~/dev/share/man
+# Rebuild fish whatis cache
+rm -f (__fish_make_cache_dir apropos)/whatis
+{{- end }}

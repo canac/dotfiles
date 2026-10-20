@@ -1,0 +1,48 @@
+#!/usr/bin/env fish
+
+set pr_fields (gh pr view $argv[1] --json url,id --jq '.url, .id') || exit 1
+set pr $pr_fields[1]
+
+set base (gh api graphql --field id=$pr_fields[2] --jq '.data.node.baseRepository | .nameWithOwner, .mergeCommitAllowed' --raw-field query='
+    query($id: ID!) {
+        node(id: $id) {
+            ... on PullRequest {
+                baseRepository {
+                    nameWithOwner
+                    mergeCommitAllowed
+                }
+            }
+        }
+    }') || exit 1
+set repo $base[1]
+set allows_merge $base[2]
+
+# Repos to prefer squash-merge
+set squash_repos CruGlobal/mpdx_api
+
+if contains $repo $squash_repos
+    set method --squash
+else if test "$allows_merge" = true
+    set method --merge
+else
+    set method --squash
+end
+
+for round in (seq 5)
+    gh pr checks $pr --watch --fail-fast || exit 1
+    gh pr merge $method $pr && exit 0
+
+    switch (gh pr view $pr --json mergeStateStatus --jq .mergeStateStatus)
+        case BEHIND
+            # Detect behind base, update, and retry
+            gh pr update-branch $pr || exit 1
+        case BLOCKED UNKNOWN
+            # Wait for GitHub to asynchronously recompute mergeability
+            sleep 10
+        case '*'
+            exit 1
+    end
+end
+
+echo "automerge: $pr was still not mergeable after 5 attempts" >&2
+exit 1

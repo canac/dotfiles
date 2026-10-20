@@ -1,0 +1,9 @@
+#!/usr/bin/env fish
+
+set repos "give-web
+conf-registration-web
+mpdx-react
+mpdx_web
+cru-terraform
+mpdx_api"
+open https://github.com/CruGlobal/$(echo $repos | fzf)

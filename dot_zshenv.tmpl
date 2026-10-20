@@ -1,1 +1,3 @@
 eval "$({{ .brew_bin }}/mise activate zsh)"
+# After mise so ~/dev/bin wrappers like cru win
+path=(~/dev/bin $path)

@@ -1,0 +1,3 @@
+#!/usr/bin/env fish
+
+open https://pr-$(gh pr view --json number | jq .number).d3dytjb8adxkk5.amplifyapp.com

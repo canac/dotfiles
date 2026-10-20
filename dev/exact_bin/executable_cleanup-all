@@ -1,0 +1,3 @@
+#!/usr/bin/env fish
+
+git cleanup (fd --type directory --exact-depth 2 --hidden '^\.git$' ~/dev)

@@ -1,4 +1,9 @@
 #!/usr/bin/env fish
 
-git push origin --delete (git current)
-and git branch --unset-upstream
+set branch (git current)
+if set --query argv[1]
+    set branch $argv[1]
+end
+
+git push origin --delete $branch
+and git branch --unset-upstream $branch

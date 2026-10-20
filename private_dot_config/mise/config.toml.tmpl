@@ -10,6 +10,10 @@ dotenvx = "2"
 fnox = "1"
 ruby = "latest"
 yarn = "latest"
+{{ if .rust }}
+mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
+rust = { version = "latest", mr_boxington = true }
+{{ end }}
 
 {{ if .cru }}
 [shell_alias]
@@ -21,4 +25,10 @@ local-uat = "local-env uat"
 [tasks.deploy-status]
 dir = {{ `"{{cwd}}"` }}
 run = "gh workflow view build-deploy-ecs.yml"
+{{ end }}
+
+{{ if .rust }}
+[wrappers.cargo]
+command = "mbx"
+env = { MBX_CARGO_SHIM_MODE = "1" }
 {{ end }}

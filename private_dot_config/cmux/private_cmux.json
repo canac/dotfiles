@@ -1,6 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
   "schemaVersion": 1,
+  "actions": {
+    "open-vscode": {
+      "type": "command",
+      "title": "VS Code",
+      "command": "code . && exit",
+      "target": "newTabInCurrentPane",
+      "icon": {
+        "type": "symbol",
+        "name": "chevron.left.forwardslash.chevron.right"
+      }
+    }
+  },
   "app": {
     "workspaceInheritWorkingDirectory": false
   },
@@ -8,6 +20,17 @@
     "bindings": {
       "globalSearch": "",
       "toggleFullScreen": ""
+    }
+  },
+  "ui": {
+    "surfaceTabBar": {
+      "buttons": [
+        "cmux.newTerminal",
+        "cmux.newBrowser",
+        "cmux.splitRight",
+        "cmux.splitDown",
+        "open-vscode"
+      ]
     }
   }
 }

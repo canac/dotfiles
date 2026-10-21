@@ -1,6 +1,6 @@
 {{ if ne .chezmoi.os "darwin" }}
-.chezmoiscripts/pinentry-macos.sh
-.chezmoiscripts/setup-macos.sh
+.chezmoiscripts/pinentry-macos.fish
+.chezmoiscripts/setup-macos.fish
 dev/scripts/install/install-lcman.fish
 dev/scripts/install/installcompletions-lcman.fish
 .gnupg/
@@ -14,8 +14,8 @@ Library/
 {{ if not .cru }}
 .aws/
 .bundle/
-.chezmoiscripts/colima.sh
-.chezmoiscripts/hosts.sh
+.chezmoiscripts/colima.fish
+.chezmoiscripts/hosts.fish
 .claude/commands/
 .config/env/CruGlobal/
 dev/bin/cru
@@ -33,13 +33,13 @@ dev/share/man/man1/start.1
 {{ end }}
 
 {{ if not .proxy }}
-.chezmoiscripts/mitmproxy.sh
+.chezmoiscripts/mitmproxy.fish
 dev/bin/proxy
 dev/share/man/man1/proxy.1
 {{ end }}
 
 {{ if not .rust }}
-.chezmoiscripts/rustup.sh
+.chezmoiscripts/rustup.fish
 {{ end }}
 
 {{ if not .watcher }}

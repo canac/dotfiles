@@ -1,6 +1,7 @@
 {{ if ne .chezmoi.os "darwin" }}
 .chezmoiscripts/pinentry-macos.fish
 .chezmoiscripts/setup-macos.fish
+.chezmoiscripts/ssm-bastion.fish
 dev/scripts/install/install-lcman.fish
 dev/scripts/install/installcompletions-lcman.fish
 .gnupg/
@@ -16,6 +17,7 @@ Library/
 .bundle/
 .chezmoiscripts/colima.fish
 .chezmoiscripts/hosts.fish
+.chezmoiscripts/ssm-bastion.fish
 .claude/commands/
 .config/env/CruGlobal/
 dev/bin/cru

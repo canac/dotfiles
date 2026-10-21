@@ -10,6 +10,10 @@ retry.limit = "unlimited"
 [jobs.pull-all]
 schedule = "0 */10 9-17 * * Mon-Fri" # 9-5 Monday-Friday
 command = "pull-all"
+
+[jobs.ssm-bastion]
+command = "sshuttle -r ssm-bastion 10.16.0.0/16"
+retry = { limit = "unlimited", delay = "1m" }
 {{ end }}
 
 {{ if .proxy }}

@@ -8,4 +8,13 @@ Host *.github.com
 Host siebel
   HostName plvscodesiebel.oci.cru.org
   User caleb-cox
+
+Host ssm-bastion
+  User ec2-user
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 60
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR
+  ProxyCommand sh -c 'id=$(aws ssm get-parameter --profile ssm-bastion --name /bastion/instance-id --query Parameter.Value --output text) && aws ec2-instance-connect send-ssh-public-key --profile ssm-bastion --instance-id $id --instance-os-user %r --ssh-public-key file://$HOME/.ssh/id_ed25519.pub > /dev/null && aws ssm start-session --profile ssm-bastion --target $id --document-name AWS-StartSSHSession --parameters portNumber=%p'
 {{ end }}

@@ -20,3 +20,9 @@ sso_session = cru
 sso_account_id = 056154071827
 sso_role_name = self-healing-agent
 region = us-east-1
+
+[profile ssm-bastion]
+sso_session = cru
+sso_account_id = 056154071827
+sso_role_name = ssm-bastion
+region = us-east-1

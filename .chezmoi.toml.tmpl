@@ -1,6 +1,6 @@
 {{- $email := "canac@users.noreply.github.com" -}}
 {{- $cru := promptBoolOnce . "cru" "Do you want to set up Cru development dependencies" -}}
-{{- $proxy := and (eq .chezmoi.os "darwin") (promptBoolOnce . "proxy" "Do you want to set up mitmproxy") -}}
+{{- $proxy := and (eq .chezmoi.os "darwin") (promptBoolOnce . "proxy" "Do you want to set up roxy") -}}
 {{- $rust := promptBoolOnce . "rust" "Do you want to set up Rust development" -}}
 {{- $watcher := promptBoolOnce . "watcher" "Do you want to set up watcher scripts" -}}
 

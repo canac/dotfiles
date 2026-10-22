@@ -35,9 +35,7 @@ dev/share/man/man1/start.1
 {{ end }}
 
 {{ if not .proxy }}
-.chezmoiscripts/mitmproxy.fish
-dev/bin/proxy
-dev/share/man/man1/proxy.1
+.chezmoiscripts/roxy.fish
 {{ end }}
 
 {{ if not .rust }}

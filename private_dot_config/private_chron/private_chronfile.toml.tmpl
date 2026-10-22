@@ -16,12 +16,6 @@ command = "sshuttle -r ssm-bastion 10.16.0.0/16"
 retry = { limit = "unlimited", delay = "1m" }
 {{ end }}
 
-{{ if .proxy }}
-[jobs.mitmproxy]
-command = "mitmdump --quiet --ssl-insecure --listen-port $(portman create mitmproxy --no-activate --overwrite) --scripts ~/dev/proxy.py"
-retry.limit = "unlimited"
-{{ end }}
-
 {{ if .watcher }}
 [jobs.feed-watcher]
 schedule = "0 0 12 * * Fri" # every Friday at noon

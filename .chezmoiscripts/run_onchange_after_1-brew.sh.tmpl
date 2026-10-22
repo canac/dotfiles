@@ -8,6 +8,9 @@ brew "canac/tap/chron"
 brew "canac/tap/kaw"
 brew "canac/tap/mailbox"
 brew "canac/tap/portman"
+{{ if .proxy }}
+brew "canac/tap/roxy"
+{{ end }}
 tap "withastro/rosie", trusted: true
 brew "withastro/rosie/rosie"
 brew "age"
@@ -85,7 +88,6 @@ cask "zed"
 {{ if .cru }}
 cask "breaktimer"
 cask "heynote"
-cask "mitmproxy"
 cask "session-manager-plugin"
 cask "slack"
 {{ end }}

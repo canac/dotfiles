@@ -29,6 +29,9 @@ set --export FZF_CTRL_T_COMMAND "fd --type file --hidden"
 set --export FZF_CTRL_T_OPTS '--preview "bat --color=always {}"'
 set --export LG_CONFIG_FILE ~/.config/lazygit/config.yml
 set --export PGUSER postgres
+{{- if .proxy }}
+set --export ROXY_PORT (portman create roxy --no-activate --overwrite)
+{{- end }}
 
 fzf --fish | source
 mcfly init fish | source

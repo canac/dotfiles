@@ -9,3 +9,4 @@
 # Git
 
 - When branching a feature branch off of the primary branch, pass `--no-track` to not track primary.
+- Never add Co-Authored-By: Claude or Claude-Session lines to commit messages

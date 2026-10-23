@@ -108,7 +108,7 @@ async function isDirectory(path: string): Promise<boolean> {
 const dates = await loadDates();
 
 let selected: string;
-if (!("interactive" in config) && await isDirectory(config.query)) {
+if (config.query !== undefined && await isDirectory(config.query)) {
   // Accept paths to existing directories
   const path = resolve(config.query);
   const match = dirPaths.entries().find(([, dirPath]) => dirPath === path);

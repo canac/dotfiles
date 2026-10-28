@@ -6,7 +6,6 @@ fish_add_path --global ~/.deno/bin
 fish_add_path --global ~/.local/bin
 {{- if .cru }}
 set --global --export PATH ./bin $PATH
-fish_add_path --global $JAVA_HOME/bin
 {{- end }}
 {{- if .rust}}
 fish_add_path --global ~/.cargo/bin

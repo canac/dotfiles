@@ -47,3 +47,4 @@ dev/scripts/
 
 install.sh
 README.md
+.config/git-prep/*/fnox.local.toml

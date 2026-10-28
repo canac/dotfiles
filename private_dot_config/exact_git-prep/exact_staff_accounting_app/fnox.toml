@@ -1,0 +1,23 @@
+[providers]
+ssm_stage = { type = "aws-ps", region = "us-east-1", profile = "staff_accounting_app-stage", prefix = "/ecs/staff_accounting_app/stage/", auth_command = "aws sso login --sso-session cru" }
+ssm_uat = { type = "aws-ps", region = "us-east-1", profile = "saa-uat-stage", prefix = "/ecs/saa-uat/stage/", auth_command = "aws sso login --sso-session cru" }
+
+[secrets]
+OKTA_CLIENT_ID = { provider = "ssm_stage", value = "OKTA_CLIENT_ID" }
+OKTA_CLIENT_SECRET = { provider = "ssm_stage", value = "OKTA_CLIENT_SECRET" }
+OKTA_ISSUER = { provider = "ssm_stage", value = "OKTA_ISSUER" }
+
+[profiles.staging.secrets]
+DB_ENV_POSTGRESQL_DB = { provider = "ssm_stage", value = "DB_ENV_POSTGRESQL_DB" }
+DB_ENV_POSTGRESQL_PASS = { provider = "ssm_stage", value = "DB_ENV_POSTGRESQL_PASS" }
+DB_ENV_POSTGRESQL_USER = { provider = "ssm_stage", value = "DB_ENV_POSTGRESQL_USER" }
+DB_PORT_5432_TCP_ADDR = { provider = "ssm_stage", value = "DB_PORT_5432_TCP_ADDR" }
+
+[profiles.uat]
+inherits = ["staging"]
+
+[profiles.uat.secrets]
+DB_ENV_POSTGRESQL_DB = { provider = "ssm_uat", value = "DB_ENV_POSTGRESQL_DB" }
+DB_ENV_POSTGRESQL_PASS = { provider = "ssm_uat", value = "DB_ENV_POSTGRESQL_PASS" }
+DB_ENV_POSTGRESQL_USER = { provider = "ssm_uat", value = "DB_ENV_POSTGRESQL_USER" }
+DB_PORT_5432_TCP_ADDR = { provider = "ssm_uat", value = "DB_PORT_5432_TCP_ADDR" }

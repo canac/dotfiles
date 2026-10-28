@@ -26,3 +26,11 @@ sso_session = cru
 sso_account_id = 056154071827
 sso_role_name = ssm-bastion
 region = us-east-1
+{{- range list "mpdx_api-stage" "mpdx_api-prod" "staff_accounting_app-stage" "saa-uat-stage" }}
+
+[profile {{ . }}]
+sso_session = cru
+sso_account_id = 056154071827
+sso_role_name = {{ . }}
+region = us-east-1
+{{- end }}

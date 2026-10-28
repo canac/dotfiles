@@ -1,0 +1,65 @@
+[providers]
+ssm_stage = { type = "aws-ps", region = "us-east-1", profile = "mpdx_api-stage", prefix = "/ecs/mpdx_api/stage/", auth_command = "aws sso login --sso-session cru" }
+ssm_prod = { type = "aws-ps", region = "us-east-1", profile = "mpdx_api-prod", prefix = "/ecs/mpdx_api/prod/", auth_command = "aws sso login --sso-session cru" }
+doppler = { type = "doppler", project = "chezmoi", config = "main" }
+
+[secrets]
+HCM_BASE_URL = { provider = "ssm_stage", value = "HCM_BASE_URL" }
+HCM_CLIENT_ID = { provider = "ssm_stage", value = "HCM_CLIENT_ID" }
+HCM_CLIENT_SECRET = { provider = "ssm_stage", value = "HCM_CLIENT_SECRET" }
+HCM_OAUTH_SCOPE = { provider = "ssm_stage", value = "HCM_OAUTH_SCOPE" }
+HCM_TOKEN_URL = { provider = "ssm_stage", value = "HCM_TOKEN_URL" }
+HCM_WSDL_URL = { provider = "ssm_stage", value = "HCM_WSDL_URL" }
+OKTA_AUTH_CLIENT_IDS = { provider = "ssm_stage", value = "OKTA_AUTH_CLIENT_IDS" }
+OKTA_ISSUER = { provider = "ssm_stage", value = "OKTA_ISSUER" }
+OKTA_SERVER_PATH = { provider = "ssm_stage", value = "OKTA_SERVER_PATH" }
+OKTA_SERVER_URL = { provider = "ssm_stage", value = "OKTA_SERVER_URL" }
+SAA_SECRET = { provider = "ssm_stage", value = "SAA_SECRET" }
+SAA_UID = { provider = "ssm_stage", value = "SAA_UID" }
+SAA_URL = { provider = "ssm_stage", value = "SAA_URL" }
+
+[profiles.staging.secrets]
+DB_ENV_POSTGRESQL_DB = { provider = "ssm_stage", value = "DB_ENV_POSTGRESQL_DB" }
+DB_ENV_POSTGRESQL_PASS = { provider = "ssm_stage", value = "DB_ENV_POSTGRESQL_PASS" }
+DB_ENV_POSTGRESQL_USER = { provider = "ssm_stage", value = "DB_ENV_POSTGRESQL_USER" }
+DB_PORT_5432_TCP_ADDR = { provider = "ssm_stage", value = "DB_PORT_5432_TCP_ADDR" }
+SECRET_KEY_BASE = { provider = "ssm_stage", value = "SECRET_KEY_BASE" }
+
+[profiles.prod]
+inherits = ["staging"]
+
+[profiles.prod.secrets]
+HCM_BASE_URL = { provider = "ssm_prod", value = "HCM_BASE_URL" }
+HCM_CLIENT_ID = { provider = "ssm_prod", value = "HCM_CLIENT_ID" }
+HCM_CLIENT_SECRET = { provider = "ssm_prod", value = "HCM_CLIENT_SECRET" }
+HCM_OAUTH_SCOPE = { provider = "ssm_prod", value = "HCM_OAUTH_SCOPE" }
+HCM_TOKEN_URL = { provider = "ssm_prod", value = "HCM_TOKEN_URL" }
+HCM_WSDL_URL = { provider = "ssm_prod", value = "HCM_WSDL_URL" }
+OKTA_AUTH_CLIENT_IDS = { provider = "ssm_prod", value = "OKTA_AUTH_CLIENT_IDS" }
+OKTA_ISSUER = { provider = "ssm_prod", value = "OKTA_ISSUER" }
+OKTA_SERVER_PATH = { provider = "ssm_prod", value = "OKTA_SERVER_PATH" }
+OKTA_SERVER_URL = { provider = "ssm_prod", value = "OKTA_SERVER_URL" }
+SAA_SECRET = { provider = "ssm_prod", value = "SAA_SECRET" }
+SAA_UID = { provider = "ssm_prod", value = "SAA_UID" }
+SAA_URL = { provider = "ssm_prod", value = "SAA_URL" }
+DB_ENV_POSTGRESQL_DB = { provider = "ssm_prod", value = "DB_ENV_POSTGRESQL_DB" }
+DB_ENV_POSTGRESQL_PASS = { provider = "ssm_prod", value = "DB_ENV_POSTGRESQL_PASS" }
+DB_ENV_POSTGRESQL_USER = { provider = "ssm_prod", value = "DB_ENV_POSTGRESQL_USER" }
+DB_PORT_5432_TCP_ADDR = { provider = "ssm_prod", value = "DB_PORT_5432_TCP_ADDR" }
+SECRET_KEY_BASE = { provider = "ssm_prod", value = "SECRET_KEY_BASE" }
+
+[profiles.prod-ro.secrets]
+HCM_BASE_URL = { provider = "ssm_prod", value = "HCM_BASE_URL" }
+HCM_CLIENT_ID = { provider = "ssm_prod", value = "HCM_CLIENT_ID" }
+HCM_CLIENT_SECRET = { provider = "ssm_prod", value = "HCM_CLIENT_SECRET" }
+HCM_OAUTH_SCOPE = { provider = "ssm_prod", value = "HCM_OAUTH_SCOPE" }
+HCM_TOKEN_URL = { provider = "ssm_prod", value = "HCM_TOKEN_URL" }
+HCM_WSDL_URL = { provider = "ssm_prod", value = "HCM_WSDL_URL" }
+OKTA_AUTH_CLIENT_IDS = { provider = "ssm_prod", value = "OKTA_AUTH_CLIENT_IDS" }
+OKTA_ISSUER = { provider = "ssm_prod", value = "OKTA_ISSUER" }
+OKTA_SERVER_PATH = { provider = "ssm_prod", value = "OKTA_SERVER_PATH" }
+OKTA_SERVER_URL = { provider = "ssm_prod", value = "OKTA_SERVER_URL" }
+DB_ENV_POSTGRESQL_DB = { provider = "ssm_prod", value = "DB_ENV_POSTGRESQL_DB" }
+DB_PORT_5432_TCP_ADDR = { provider = "ssm_prod", value = "DB_PORT_5432_TCP_ADDR" }
+DB_ENV_POSTGRESQL_USER = { provider = "doppler", value = "MPDX_DB_ENV_POSTGRESQL_USER" }
+DB_ENV_POSTGRESQL_PASS = { provider = "doppler", value = "MPDX_DB_ENV_POSTGRESQL_PASS" }

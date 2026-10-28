@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 export AWS_PROFILE=mpdx-amplify
 (aws sts get-caller-identity || aws sso login) &>/dev/null &&
 aws amplify get-app --app-id d3dytjb8adxkk5 | jq --raw-output '
   .app.environmentVariables |
-  to_entries |
-  .[] |
-  select(.key | IN(
+  with_entries(select(.key | IN(
     "CROWDIN_API_TOKEN",
     "GOOGLE_MAPS_API_KEY",
     "HELPJUICE_CATEGORY_ID",
@@ -21,6 +20,7 @@ aws amplify get-app --app-id d3dytjb8adxkk5 | jq --raw-output '
     "NEXT_PUBLIC_MEDIA_LOGO",
     "OKTA_CLIENT_SECRET",
     "TERMS_OF_USE_URL"
-  )) |
+  ))) |
+  to_entries[] |
   "\(.key)=\(.value)"
 '

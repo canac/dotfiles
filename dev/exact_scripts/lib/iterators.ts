@@ -1,11 +1,3 @@
-export async function* chain<T>(
-  ...iterables: AsyncIterable<T>[]
-): AsyncGenerator<T> {
-  for (const iterable of iterables) {
-    yield* iterable;
-  }
-}
-
 export async function* filter<T>(
   iterable: AsyncIterable<T>,
   predicate: (value: T) => boolean,

@@ -1,3 +1,4 @@
 localhost.cru.org {
 	tls internal
+	reverse_proxy https://give-stage-static.cru.org
 }

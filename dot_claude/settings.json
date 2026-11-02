@@ -43,16 +43,25 @@
     "padding": 0
   },
   "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
-    "worktrunk@worktrunk": true,
     "agent-review@cruglobal": true,
+    "contradict@canac": true,
     "prismantis@prismantis": true,
+    "ruby-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "trim-comments@canac": true,
     "ui-testing@canac": true,
+    "worktrunk@worktrunk": true,
     "open-here@canac": true
   },
   "extraKnownMarketplaces": {
+    "canac": {
+      "source": {
+        "source": "github",
+        "repo": "canac/claude-code-plugins"
+      },
+      "autoUpdate": true
+    },
     "cruglobal": {
       "source": {
         "source": "github",
@@ -64,13 +73,6 @@
       "source": {
         "source": "github",
         "repo": "NahumLitvin/prismantis"
-      },
-      "autoUpdate": true
-    },
-    "canac": {
-      "source": {
-        "source": "github",
-        "repo": "canac/claude-code-plugins"
       },
       "autoUpdate": true
     }

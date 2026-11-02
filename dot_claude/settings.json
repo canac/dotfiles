@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_SHELL": "/bin/zsh"
+  },
   "permissions": {
     "allow": [
       "Bash(bin/rails:*)",
@@ -33,9 +36,6 @@
       "~/.local/share/mise"
     ]
   },
-  "env": {
-    "CLAUDE_CODE_SHELL": "/bin/zsh"
-  },
   "model": "opus[1m]",
   "statusLine": {
     "type": "command",
@@ -46,25 +46,46 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "caveman@caveman": true,
     "worktrunk@worktrunk": true,
-    "agent-review@cruglobal": true
+    "agent-review@cruglobal": true,
+    "prismantis@prismantis": true,
+    "ui-testing@canac": true,
+    "open-here@canac": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "cruglobal": {
       "source": {
         "source": "github",
         "repo": "CruGlobal/agent-review"
-      }
+      },
+      "autoUpdate": true
+    },
+    "prismantis": {
+      "source": {
+        "source": "github",
+        "repo": "NahumLitvin/prismantis"
+      },
+      "autoUpdate": true
+    },
+    "canac": {
+      "source": {
+        "source": "github",
+        "repo": "canac/claude-code-plugins"
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "xhigh",
+  "pluginConfigs": {
+    "prismantis@prismantis": {
+      "options": {
+        "theme": "github-dark",
+        "promptStyle": "off",
+        "toolRows": false,
+        "copyButtonStyle": "hover"
+      }
+    }
+  },
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",

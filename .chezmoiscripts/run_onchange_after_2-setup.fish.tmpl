@@ -9,5 +9,7 @@ gh auth token &> /dev/null || gh auth login
 
 mise install
 
-deno install jsr:@canac/bundle-blame --global --reload --force --allow-env --allow-read --allow-write --allow-run=git,yarn
+deno install jsr:@canac/bundle-blame --global --reload --force --allow-env --allow-read --allow-write --allow-run=git,pnpm,yarn
+bundle-blame --completion fish >~/.config/fish/completions/bundle-blame.fish
+
 deno install jsr:@canac/git-cleanup --global --reload --force --allow-env --allow-read --allow-run=git

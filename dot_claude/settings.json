@@ -39,7 +39,7 @@
   "model": "opus[1m]",
   "statusLine": {
     "type": "command",
-    "command": "npx -y ccstatusline@latest",
+    "command": "npx --prefix ~ --yes ccstatusline@latest",
     "padding": 0
   },
   "enabledPlugins": {
